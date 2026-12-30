@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cb2d68e51mlpd" path="res://scenes/small_platform_blue.tscn" id="14_rysoc"]
 [ext_resource type="PackedScene" uid="uid://ggi5dd14tdwk" path="res://scenes/platform_blue.tscn" id="15_ssvqc"]
 [ext_resource type="PackedScene" uid="uid://8yughij7q2c6" path="res://scenes/slime_purple.tscn" id="17_ssvqc"]
+[ext_resource type="Script" path="res://scripts/level_exit.gd" id="18_exit"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -186,6 +187,9 @@ sources/0 = SubResource("TileSetAtlasSource_lnu2h")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
 size = Vector2(80, 10)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(1000, 20)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p57ef"]
 
 [sub_resource type="Animation" id="Animation_vtaks"]
@@ -342,165 +346,219 @@ shape = SubResource("WorldBoundaryShape2D_p57ef")
 
 [node name="Coin" parent="Coins" unique_id=1128625645 instance=ExtResource("4_lbhrr")]
 position = Vector2(-584, 42)
+knight_name = "Tobin Ashlock"
 
 [node name="Coin2" parent="Coins" unique_id=1067962355 instance=ExtResource("4_lbhrr")]
 position = Vector2(-135, 137)
+knight_name = "Dunmore Pell"
 
 [node name="Coin3" parent="Coins" unique_id=2105050651 instance=ExtResource("4_lbhrr")]
 position = Vector2(-617, -127)
+knight_name = "Maud Ferrier"
 
 [node name="Coin4" parent="Coins" unique_id=1592751220 instance=ExtResource("4_lbhrr")]
 position = Vector2(-811, -42)
+knight_name = "Corin Hask"
 
 [node name="Coin5" parent="Coins" unique_id=330671004 instance=ExtResource("4_lbhrr")]
 position = Vector2(-662, -73)
+knight_name = "Bettany Sloe"
 
 [node name="Coin6" parent="Coins" unique_id=1964097216 instance=ExtResource("4_lbhrr")]
 position = Vector2(-695, -73)
+knight_name = "Giles Underhay"
 
 [node name="Coin7" parent="Coins" unique_id=1078669371 instance=ExtResource("4_lbhrr")]
 position = Vector2(368, -122)
+knight_name = "Petra Quill"
 
 [node name="Coin8" parent="Coins" unique_id=312916679 instance=ExtResource("4_lbhrr")]
 position = Vector2(443, -122)
+knight_name = "Ned Farthing"
 
 [node name="Coin9" parent="Coins" unique_id=1527840695 instance=ExtResource("4_lbhrr")]
 position = Vector2(407, -70)
+knight_name = "Old Crewe"
 
 [node name="Coin10" parent="Coins" unique_id=1964184617 instance=ExtResource("4_lbhrr")]
 position = Vector2(824, 4)
+knight_name = "Osric Dunn"
 
 [node name="Coin11" parent="Coins" unique_id=687831860 instance=ExtResource("4_lbhrr")]
 position = Vector2(1070, -119)
+knight_name = "Lettice Moor"
 
 [node name="Coin12" parent="Coins" unique_id=2000425262 instance=ExtResource("4_lbhrr")]
 position = Vector2(-480, -69)
+knight_name = "Wren Tally"
 
 [node name="Coin13" parent="Coins" unique_id=1808276075 instance=ExtResource("4_lbhrr")]
 position = Vector2(-456, -69)
+knight_name = "Hob Carrow"
 
 [node name="Coin14" parent="Coins" unique_id=497463915 instance=ExtResource("4_lbhrr")]
 position = Vector2(-433, -69)
+knight_name = "Sunniva Reed"
 
 [node name="Coin15" parent="Coins" unique_id=1900935410 instance=ExtResource("4_lbhrr")]
 position = Vector2(-469, -90)
+knight_name = "Amos Thackle"
 
 [node name="Coin16" parent="Coins" unique_id=1570439856 instance=ExtResource("4_lbhrr")]
 position = Vector2(-444, -90)
+knight_name = "Juno Barrow"
 
 [node name="Coin17" parent="Coins" unique_id=1563244686 instance=ExtResource("4_lbhrr")]
 position = Vector2(953, -107)
+knight_name = "Perrin Loft"
 
 [node name="Coin18" parent="Coins" unique_id=1130525869 instance=ExtResource("4_lbhrr")]
 position = Vector2(1170, 86)
+knight_name = "Edda Winterbourne"
 
 [node name="Coin19" parent="Coins" unique_id=397829403 instance=ExtResource("4_lbhrr")]
 position = Vector2(1314, 83)
+knight_name = "Rafe Coble"
 
 [node name="Coin20" parent="Coins" unique_id=1872606075 instance=ExtResource("4_lbhrr")]
 position = Vector2(1074, 125)
+knight_name = "Mirren Shaw"
 
 [node name="Coin21" parent="Coins" unique_id=1217370111 instance=ExtResource("4_lbhrr")]
 position = Vector2(1431, 12)
+knight_name = "Jory Pike"
 
 [node name="Coin22" parent="Coins" unique_id=623475527 instance=ExtResource("4_lbhrr")]
 position = Vector2(1548, 0)
+knight_name = "Agnes Tolliver"
 
 [node name="Coin23" parent="Coins" unique_id=1706220591 instance=ExtResource("4_lbhrr")]
 position = Vector2(1588, 54)
+knight_name = "Bram Oakes"
 
 [node name="Coin24" parent="Coins" unique_id=816434878 instance=ExtResource("4_lbhrr")]
 position = Vector2(1594, -115)
+knight_name = "Cecily Rudd"
 
 [node name="Coin25" parent="Coins" unique_id=931213192 instance=ExtResource("4_lbhrr")]
 position = Vector2(1710, -65)
+knight_name = "Tam Harrow"
 
 [node name="Coin26" parent="Coins" unique_id=1823175902 instance=ExtResource("4_lbhrr")]
 position = Vector2(1694, -188)
+knight_name = "Ysolde Finch"
 
 [node name="Coin27" parent="Coins" unique_id=352737876 instance=ExtResource("4_lbhrr")]
 position = Vector2(1804, -188)
+knight_name = "Walt Brindle"
 
 [node name="Coin28" parent="Coins" unique_id=100356135 instance=ExtResource("4_lbhrr")]
 position = Vector2(1896, -183)
+knight_name = "Ansel Marrable"
 
 [node name="Coin29" parent="Coins" unique_id=800587660 instance=ExtResource("4_lbhrr")]
 position = Vector2(1980, -267)
+knight_name = "Nell Sparrow"
 
 [node name="Coin30" parent="Coins" unique_id=813338263 instance=ExtResource("4_lbhrr")]
 position = Vector2(1976, -168)
+knight_name = "Hugo Marsh"
 
 [node name="Coin31" parent="Coins" unique_id=6408498 instance=ExtResource("4_lbhrr")]
 position = Vector2(1960, -168)
+knight_name = "Ivy Lockwood"
 
 [node name="Coin52" parent="Coins" unique_id=1520629811 instance=ExtResource("4_lbhrr")]
 position = Vector2(2233, -98)
+knight_name = "Hetty Wicks"
 
 [node name="Coin53" parent="Coins" unique_id=358027562 instance=ExtResource("4_lbhrr")]
 position = Vector2(2327, -135)
+knight_name = "Alaric Boon"
 
 [node name="Coin54" parent="Coins" unique_id=661053873 instance=ExtResource("4_lbhrr")]
 position = Vector2(2208, -143)
+knight_name = "Joan Everly"
 
 [node name="Coin32" parent="Coins" unique_id=777842000 instance=ExtResource("4_lbhrr")]
 position = Vector2(1960, -183)
+knight_name = "Silas Crane"
 
 [node name="Coin33" parent="Coins" unique_id=1570603210 instance=ExtResource("4_lbhrr")]
 position = Vector2(1976, -183)
+knight_name = "Dorcas Hale"
 
 [node name="Coin34" parent="Coins" unique_id=1330407071 instance=ExtResource("4_lbhrr")]
 position = Vector2(2216, -230)
+knight_name = "Finn Abelard"
 
 [node name="Coin35" parent="Coins" unique_id=1004406263 instance=ExtResource("4_lbhrr")]
 position = Vector2(2168, -259)
+knight_name = "Greta Stroud"
 
 [node name="Coin36" parent="Coins" unique_id=1725156864 instance=ExtResource("4_lbhrr")]
 position = Vector2(2120, -288)
+knight_name = "Lorcan Vey"
 
 [node name="Coin37" parent="Coins" unique_id=1071413092 instance=ExtResource("4_lbhrr")]
 position = Vector2(2073, -321)
+knight_name = "Philippa Knott"
 
 [node name="Coin38" parent="Coins" unique_id=321678011 instance=ExtResource("4_lbhrr")]
 position = Vector2(2577, -230)
+knight_name = "Isolt Marrable"
 
 [node name="Coin39" parent="Coins" unique_id=1556058640 instance=ExtResource("4_lbhrr")]
 position = Vector2(2746, -296)
+knight_name = "Otto Brask"
 
 [node name="Coin40" parent="Coins" unique_id=1042462058 instance=ExtResource("4_lbhrr")]
 position = Vector2(2875, -350)
+knight_name = "Rosamund Teel"
 
 [node name="Coin41" parent="Coins" unique_id=1500906936 instance=ExtResource("4_lbhrr")]
 position = Vector2(3250, -350)
+knight_name = "Eamon Gorse"
 
 [node name="Coin42" parent="Coins" unique_id=1069922569 instance=ExtResource("4_lbhrr")]
 position = Vector2(3446, -388)
+knight_name = "Beatrix Holm"
 
 [node name="Coin43" parent="Coins" unique_id=2121277427 instance=ExtResource("4_lbhrr")]
 position = Vector2(3689, 41)
+knight_name = "Kit Larkin"
 
 [node name="Coin44" parent="Coins" unique_id=1570293715 instance=ExtResource("4_lbhrr")]
 position = Vector2(3666, -135)
+knight_name = "Saul Penhallow"
 
 [node name="Coin45" parent="Coins" unique_id=1705667660 instance=ExtResource("4_lbhrr")]
 position = Vector2(3784, -168)
+knight_name = "Winifred Ash"
 
 [node name="Coin46" parent="Coins" unique_id=1295134617 instance=ExtResource("4_lbhrr")]
 position = Vector2(3709, -224)
+knight_name = "Gareth Stoke"
 
 [node name="Coin47" parent="Coins" unique_id=1228699185 instance=ExtResource("4_lbhrr")]
 position = Vector2(3738, -296)
+knight_name = "Thea Millward"
 
 [node name="Coin48" parent="Coins" unique_id=561518138 instance=ExtResource("4_lbhrr")]
 position = Vector2(3727, -350)
+knight_name = "Barnaby Crook"
 
 [node name="Coin49" parent="Coins" unique_id=438873360 instance=ExtResource("4_lbhrr")]
 position = Vector2(3745, -482)
+knight_name = "Linnet Drury"
 
 [node name="Coin50" parent="Coins" unique_id=1675818328 instance=ExtResource("4_lbhrr")]
 position = Vector2(3644, -462)
+knight_name = "Magnus Frost"
 
 [node name="Coin51" parent="Coins" unique_id=1770936272 instance=ExtResource("4_lbhrr")]
 position = Vector2(4034, -424)
+knight_name = "Hester Vane"
 
 [node name="Platforms" type="Node" parent="." unique_id=1851733317]
 
@@ -630,18 +688,28 @@ position = Vector2(2384, -122)
 
 [node name="Slime" parent="Enemies" unique_id=821637671 instance=ExtResource("6_p57ef")]
 position = Vector2(-295, 48)
+knight_name = "Dunmore Pell"
+lines = PackedStringArray("Sir. Is it morning?", "You said you'd tell us when.", "I'll just carry on till then.")
 
 [node name="Slime2" parent="Enemies" unique_id=1717463204 instance=ExtResource("6_p57ef")]
 position = Vector2(-567, -64)
+knight_name = "Wren Tally"
+lines = PackedStringArray("Somebody said my name.", "Mind the drops, sir. I'd come with you, but I'm on watch.")
 
 [node name="Slime3" parent="Enemies" unique_id=1387015953 instance=ExtResource("6_p57ef")]
 position = Vector2(584, 48)
+knight_name = "Old Crewe"
+lines = PackedStringArray("Took your time.", "Don't tell me. Still not morning.")
 
 [node name="Slime4" parent="Enemies" unique_id=101411461 instance=ExtResource("17_ssvqc")]
 position = Vector2(1992, -144)
+knight_name = "Ansel Marrable"
+lines = PackedStringArray("Is my sister all right? She had the far end.", "Tell her I'm still here.")
 
 [node name="Slime5" parent="Enemies" unique_id=1718664309 instance=ExtResource("17_ssvqc")]
 position = Vector2(2649, -176)
+knight_name = "Isolt Marrable"
+lines = PackedStringArray("Is Ansel still on the other end?", "Tell him to budge up.")
 
 [node name="Labels" type="Node" parent="." unique_id=1116739994]
 
@@ -748,3 +816,14 @@ script = ExtResource("10_vtaks")
 wait_time = 5.0
 one_shot = true
 autostart = true
+
+[node name="WakeUp" type="Area2D" parent="."]
+position = Vector2(4480, 160)
+collision_mask = 8
+script = ExtResource("18_exit")
+next_scene = "res://scenes/thaw.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WakeUp"]
+shape = SubResource("RectangleShape2D_exit")
+
+[connection signal="body_entered" from="WakeUp" to="WakeUp" method="_on_body_entered"]

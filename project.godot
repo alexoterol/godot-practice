@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://f8um4b45nrcs"
 [autoload]
 
 Music="*uid://do0bmj50tnk2y"
+Progress="*res://scripts/progress.gd"
 
 [dotnet]
 

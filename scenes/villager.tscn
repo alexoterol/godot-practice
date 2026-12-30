@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/villager.gd" id="1_i0lkk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world_tileset.png" id="2_37mdv"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixelOperator8.ttf" id="3_6eh0s"]
+
+[node name="Villager" type="Node2D" unique_id=652291498]
+script = ExtResource("1_i0lkk")
+lines_before = PackedStringArray()
+lines_after = PackedStringArray()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=590287688]
+position = Vector2(0, -8)
+texture = ExtResource("2_37mdv")
+region_enabled = true
+
+[node name="Speech" type="Label" parent="." unique_id=72188517]
+z_index = 20
+offset_left = -60.0
+offset_top = -46.0
+offset_right = 60.0
+offset_bottom = -18.0
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.15, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_6eh0s")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2

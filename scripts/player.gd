@@ -6,6 +6,7 @@ const ROLL_SPEED = 230.0
 const ROLL_DURATION = 0.35
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var air_jump_sound: AudioStreamPlayer2D = $AirJumpSound
 
 var death_count = 0
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -13,6 +14,7 @@ var state = "move" # States: 'move', 'roll'
 var roll_timer = 0.0
 var roll_direction = 0.0
 var direction = 0.0
+var air_jump_used = false
 
 func _physics_process(delta):
 	handle_jump(delta)
@@ -26,10 +28,17 @@ func handle_jump(delta):
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y += gravity * delta
+	else:
+		air_jump_used = false
 
 	# Handle jump
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor():
+			velocity.y = JUMP_VELOCITY
+		elif Progress.can_double_jump() and not air_jump_used:
+			air_jump_used = true
+			velocity.y = JUMP_VELOCITY
+			air_jump_sound.play()
 	
 	# Handle Animation
 	if not is_on_floor():

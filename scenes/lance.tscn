@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lance.gd" id="1_0ndns"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lance.png" id="2_nmhs2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/tap.wav" id="3_jg7e7"]
+
+[node name="Lance" type="Node2D" unique_id=711209439]
+script = ExtResource("1_0ndns")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1278430533]
+texture = ExtResource("2_nmhs2")
+
+[node name="PokeSound" type="AudioStreamPlayer2D" parent="." unique_id=1693878546]
+stream = ExtResource("3_jg7e7")
+pitch_scale = 1.5
+bus = &"SFX"
+
+[node name="StickSound" type="AudioStreamPlayer2D" parent="." unique_id=2016111327]
+stream = ExtResource("3_jg7e7")
+pitch_scale = 0.8
+bus = &"SFX"

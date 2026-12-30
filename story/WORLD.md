@@ -95,7 +95,7 @@ Apples change the body, pears change the Pintle, grapes give magic. Odd already 
 | # | Fruit | Memory that burns | What he gains |
 |---|---|---|---|
 | 1 | Thaw, green apple | Teaching Perenne to jump a gap | Second jump in the air |
-| 2 | Sprig, green pear | Hester hands him the Pintle | **Lance**: thrust, stick in walls as a foothold |
+| 2 | Sprig, green pear | Hester hands him the Pintle | **Lance**: stick it in walls as a foothold, stop slimes briefly |
 | 3 | Bloom, green grapes | Perenne puts flowers in his visor | Call vines to climb |
 | 4 | Blaze, orange apple | The Order swimming; how he got his name | Roll through cracked stone |
 | 5 | Drouth, orange pear | Dunmore's jokes on a night watch | **Hammer**: ground slam, topples trees |
@@ -139,13 +139,14 @@ Apples change the body, pears change the Pintle, grapes give magic. Odd already 
 | No weapon in the sprite | The Pintle looks like a plain rod until the second fruit |
 | "Explore beyond", "Jump... Trust me", "Everything ends...", ":)" | Perenne's chalk |
 | The long drop at the end | The last jump, taken together |
-| `fruit.png` (not used in any scene yet) | The twelve month-fruits: 3 shapes × 4 colours |
+| `fruit.png` | The twelve month-fruits: 3 shapes × 4 colours |
 | Four platform colours | The four seas |
 | Bottles | Bottled afternoons; one per sea |
 | Mushrooms, pumpkin, palms, snow blocks | Caps, Gourdlings, Slowfolk, Rimekin |
 | Crates, bridges, signs | Ilka's crate, the wall's broken walkways, Perenne's notes |
 | `time_for_adventure.mp3` | The tune Joss forgets part of, and later sings with Odd |
-| `power_up.wav` (not used in any scene yet) | An island's bell when tomorrow comes |
+| `power_up.wav` | A slime waking, and an island's bell |
+| `jump.wav`, `tap.wav`, `explosion.wav` | The second jump, the lance, the tunnel falling in |
 
 ---
 
@@ -183,6 +184,13 @@ Hester Vane's is `Coin51`, the last one in the level.
   - Optional: Dunmore's coin is on the platforms above him. Waking him opens the tunnel to the **!** stone.
   - Optional, needs the second jump: the high ledge past the tree.
 
+- **Sprig**, the third level (`scenes/sprig.tscn`). After Thaw's bell, stand between Joss and Ilka on the ship and press E.
+  - The bride is under the cliff, digging. Her tunnel is the way to the green pear, and the way back if you leave it.
+  - The pear gives the **lance** (X or J). In the air beside a wall it sticks in as a foothold for five seconds. On the ground it stops a slime for a moment and never hurts it.
+  - The bell brings the tunnel down, so the way home is up the cliff, with a ledge to rest on halfway.
+  - Optional: Wren Tally's coin is on the high wall in the east. Waking her opens the yard where Captain Vane trained Odd.
+  - Button is on the ship, and reacts to the lance. Players should not be told why.
+
 **Pieces to reuse for the next islands**
 
 | Scene | What it does |
@@ -190,8 +198,10 @@ Hester Vane's is `Coin51`, the last one in the level.
 | `villager.tscn` | Talks when you are near. Set `Region` (its tile), `Lines Before`, `Lines After` |
 | `fruit.tscn` | Emits `eaten` |
 | `dream.tscn` | Shows lines, then forgets them |
+| `island.gd` | What all islands share: extend it, set `Month` and `Tomorrow Text` |
+| `sail_point.gd` | Sails to the next level once the day has turned |
 | `progress.gd` (autoload) | Remembers eaten fruit across deaths and levels. Not saved to disk yet |
 
 **Next**
-- Sprig: the green pear and the lance.
+- Bloom: the green grapes and the vines.
 - Saving to disk.

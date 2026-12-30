@@ -14,3 +14,7 @@ func has_eaten(month: String) -> bool:
 # The green apple of Thaw teaches the second jump.
 func can_double_jump() -> bool:
 	return has_eaten("thaw")
+
+# The green pear of Sprig wakes the Pintle as a lance.
+func can_use_lance() -> bool:
+	return has_eaten("sprig")

@@ -10,6 +10,13 @@ const LINE_TIME = 2.6
 		region = value
 		if is_node_ready():
 			update_sprite()
+## Draw from this picture instead of the tileset.
+@export var picture: Texture2D:
+	set(value):
+		picture = value
+		if is_node_ready():
+			update_sprite()
+@export var picture_scale := 1.0
 @export var lines_before: PackedStringArray = []
 ## Said once tomorrow has come. If empty, they keep the lines above.
 @export var lines_after: PackedStringArray = []
@@ -29,6 +36,10 @@ func _ready() -> void:
 func update_sprite() -> void:
 	sprite.visible = region.has_area()
 	sprite.region_rect = region
+	if picture != null:
+		sprite.texture = picture
+	sprite.scale = Vector2.ONE * picture_scale
+	sprite.position.y = -region.size.y * picture_scale / 2
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():

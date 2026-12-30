@@ -41,3 +41,14 @@ Two rounds: first on a one-page pitch, then on the full draft.
 | Move Dunmore to after the bell | Grok, DeepSeek | Not done: he is optional, and can be woken before or after |
 
 Grok and DeepSeek were also asked to review the code, but neither finished in time.
+
+## Building Sprig
+
+| Suggestion | From | Result |
+|---|---|---|
+| Give the cliff a resting place, and no timer | DeepSeek | A ledge halfway up |
+| The bride can't reach her wedding once the tunnel falls | Muse Ember | She digs upwards |
+| Make the practice yard compulsory | DeepSeek, Muse Ember | Not done: the cliff is the practice, and the yard stays a secret |
+| Several lines of dialogue | DeepSeek, Muse Ember | Used, some reworded |
+
+Grok was asked as well, but did not answer in time.

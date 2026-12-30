@@ -6,6 +6,7 @@ const SPEED = 60
 const AWAKE_SPEED = 25
 const WAKE_DISTANCE = 56.0
 const LINE_TIME = 2.6
+const STUN_TIME = 1.5
 
 ## Who this slime was. Carrying the coin with the same name wakes them.
 @export var knight_name := ""
@@ -15,6 +16,7 @@ const LINE_TIME = 2.6
 var direction = 1
 var awake = false
 var talking = false
+var stun_left = 0.0
 
 @onready var ray_cast_right: RayCast2D = $RayCastRight
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
@@ -24,11 +26,20 @@ var talking = false
 @onready var wake_sound: AudioStreamPlayer2D = $WakeSound
 @onready var game_manager: Node = %GameManager
 
+func _ready() -> void:
+	add_to_group("slimes")
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if not awake and should_wake():
 		wake()
 	if talking:
+		return
+	if stun_left > 0:
+		stun_left -= delta
+		if stun_left <= 0:
+			animated_sprite.play("idle")
+			kill_zone.set_deferred("monitoring", not awake)
 		return
 
 	if ray_cast_right.is_colliding():
@@ -41,6 +52,14 @@ func _process(delta: float) -> void:
 	var speed = AWAKE_SPEED if awake else SPEED
 	position.x += direction * speed * delta
 
+# A poke from the lance stops them for a moment. It never hurts them.
+func stun() -> void:
+	if awake:
+		return
+	stun_left = STUN_TIME
+	animated_sprite.play("hit")
+	kill_zone.set_deferred("monitoring", false)
+
 func should_wake() -> bool:
 	if knight_name == "" or not game_manager.knows(knight_name):
 		return false
@@ -51,6 +70,8 @@ func should_wake() -> bool:
 # and then go back to walking their watch.
 func wake() -> void:
 	awake = true
+	stun_left = 0.0
+	animated_sprite.play("idle")
 	talking = true
 	kill_zone.set_deferred("monitoring", false)
 	wake_sound.play()
